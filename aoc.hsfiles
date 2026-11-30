@@ -51,7 +51,7 @@ library:
   source-dirs: src
 
 executables:
-  {{name}}:
+  {{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}:
     main:                Main.hs
     source-dirs:         app
     ghc-options:
@@ -106,7 +106,7 @@ cradle:
         component: "{{name}}:lib"
 
       - path: "./app/Main.hs"
-        component: "{{name}}:exe:{{name}}"
+        component: "{{name}}:exe:{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}"
 
       - path: "./test"
         component: "{{name}}:test:{{name}}-test"
@@ -964,47 +964,47 @@ which generates a textual and HTML report. Tests are run in the CI and test cove
 
 To **run the executable via stack**,
 ```
-stack exec {{name}}
+stack exec {{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}
 ```
 or passing arguments
 ```
-stack exec {{name}} -- solve -d <day> -f <filename>
+stack exec {{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} -- solve -d <day> -f <filename>
 ```
 
-To copy the executable to the project root and run it as `./{{name}}`,
+To copy the executable to the project root and run it as `./{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}`,
 ```
 stack build --copy-bins --local-bin-path .
-./{{name}}
+./{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}
 ```
 
 To **install** the executable under `~/.local/bin`,
 ```
 stack install
 ```
-and the executable can be run with `{{name}}` or passing arguments like
+and the executable can be run with `{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}` or passing arguments like
 ```
-{{name}} solve -d 1 -f input
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} solve -d 1 -f input
 ```
 assuming `~/.local/bin` is in the `$PATH` variable.
 
 To get more insights into runtime performance, it's possible to extract information from the Haskell RTS:
 ```
-{{name}} solve -d <day> -f <filename> +RTS -s -N1
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} solve -d <day> -f <filename> +RTS -s -N1
 ```
 
 For example, for day 1:
 ```
-{{name}} solve -d 1 -f input +RTS -s -N1
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} solve -d 1 -f input +RTS -s -N1
 ```
 
 From standard input:
 ```
-{{name}} solve -d 1 --with-input +RTS -s -N1 < input
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} solve -d 1 --with-input +RTS -s -N1 < input
 ```
 
 From `pbpaste` on macOS:
 ```
-{{name}} solve -d 1 --with-input +RTS -s -N1 < <(pbpaste)
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} solve -d 1 --with-input +RTS -s -N1 < <(pbpaste)
 ```
 
 To run a version of **ghci** compatible with the resolver
@@ -1029,26 +1029,26 @@ Thanks to [optparse-applicative](https://hackage.haskell.org/package/optparse-ap
 
 From **file**:
 ```
-{{name}} solve -d 1 -f input
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} solve -d 1 -f input
 ```
 
 From **standard input**:
 ```
-{{name}} solve -d 1 --with-input < input
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} solve -d 1 --with-input < input
 ```
 or
 ```
-cat input | {{name}} solve -d 1 --with-input
+cat input | {{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} solve -d 1 --with-input
 ```
 
 From **pbpaste** on macOS:
 ```
-{{name}} solve -d 1 --with-input < <(pbpaste)
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} solve -d 1 --with-input < <(pbpaste)
 ```
 
 Pass `-v` or `--verbose` before the command to enable verbose output:
 ```
-{{name}} -v solve -d 1 -f input
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} -v solve -d 1 -f input
 ```
 The flag is passed to each day's `program`; the starter solutions print the same result in either mode until you add diagnostic output.
 
@@ -1057,8 +1057,8 @@ The flag is passed to each day's `program`; the starter solutions print the same
 The year is required:
 ```
 export AOC_SESSION=<insert the cookie value>
-{{name}} stats -y <year>
-{{name}} stats -y <year> --json
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} stats -y <year>
+{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} stats -y <year> --json
 ```
 {-# START_FILE .github/workflows/ci.yml #-}
 {{=<% %>=}}

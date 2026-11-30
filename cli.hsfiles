@@ -39,7 +39,7 @@ library:
   source-dirs: src
 
 executables:
-  {{name}}:
+  {{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}:
     main:                Main.hs
     source-dirs:         app
     ghc-options:
@@ -79,7 +79,7 @@ cradle:
         component: "{{name}}:lib"
 
       - path: "./app/Main.hs"
-        component: "{{name}}:exe:{{name}}"
+        component: "{{name}}:exe:{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}"
 
       - path: "./test"
         component: "{{name}}:test:{{name}}-test"
@@ -226,18 +226,18 @@ Note: Tests are run in the CI and test coverage reports are automatically upload
 
 To **run** the executable via slack,
 ```
-stack exec {{name}}
+stack exec {{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}
 ```
 or passing arguments
 ```
-stack exec {{name}} -- -v doctor
+stack exec {{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}} -- -v doctor
 ```
 
 To **install** the executable under `~/.local/bin`,
 ```
 stack install
 ```
-and the executable can be run with `{{name}}` assuming `~/.local/bin` is in the `$PATH` variable.
+and the executable can be run with `{{#executable-name}}{{executable-name}}{{/executable-name}}{{^executable-name}}{{name}}{{/executable-name}}` assuming `~/.local/bin` is in the `$PATH` variable.
 
 To run a version of **ghci** compatible with the resolver
 ```
