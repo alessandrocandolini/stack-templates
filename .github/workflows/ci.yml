@@ -53,7 +53,7 @@ jobs:
 
       - name: Generate a new project from template ${{ matrix.template }}
         run: |
-          stack --snapshot lts-24.65 new haskell-toy-example ${{ matrix.template }}
+          stack --snapshot lts-24.65 new haskell-toy-example ${{ matrix.template }} -p executable-name:toy
 
       - name: Lint generated workflow
         working-directory: haskell-toy-example
@@ -116,3 +116,8 @@ jobs:
         run: |
           stack --lock-file error-on-write test
           act -n -P "${{ matrix.os }}=catthehacker/ubuntu:act-24.04"
+
+      - name: Check executable runs
+        if: matrix.template != 'server'
+        working-directory: haskell-toy-example
+        run: stack exec toy -- --help
